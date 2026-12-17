@@ -67,7 +67,7 @@ input[type="date"], input[type="time"], input[type="datetime-local"], input[type
   background: rgba(7, 11, 23, 0.8); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; color: var(--paper); min-height: 34px; max-width: 100%;
 }
 input:focus-visible, select:focus-visible { border-color: var(--ice); }
-.pill { display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 19, 38, 0.6); font-size: 13px; color: var(--muted); }
+.pill { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 3px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(12, 19, 38, 0.6); font-size: 13px; color: var(--muted); }
 .pill b { font: 400 18px/1.2 var(--f-display); color: var(--paper); letter-spacing: 0.06em; }
 .pillars { display: flex; flex-wrap: wrap; gap: 8px; }
 .livetag { color: var(--gold); font-size: 12px; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 6px; }
@@ -242,6 +242,44 @@ svg[data-layer="deity"] .l-earth, svg[data-layer="deity"] .l-star, svg[data-laye
 .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .ok { color: var(--good-text); }
 .warn { color: var(--bad-text); }
+
+/* 操作条与轻提示 */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn.sm { padding: 4px 10px; font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px); background: rgba(13, 20, 40, 0.95); color: var(--gold); border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 16px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 99; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* 生辰档案与城市选择 */
+.profbox { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; }
+.profsave { display: flex; gap: 6px; }
+.profsave input[type="text"] { flex: 1; min-width: 0; background: rgba(7, 11, 23, 0.8); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; color: var(--paper); min-height: 34px; }
+.proflist { display: flex; flex-wrap: wrap; gap: 6px; }
+.profchip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(226, 187, 104, 0.08); font-size: 12.5px; }
+.profchip.on { border-color: var(--gold); background: rgba(226, 187, 104, 0.18); }
+.profchip button { background: none; border: 0; padding: 0 2px; color: var(--paper); font-size: 12.5px; }
+.profchip button.del { color: var(--muted); font-size: 14px; line-height: 1; padding: 0 4px; }
+.profchip button.del:hover { color: var(--bad-text); }
+
+/* 紫微交互增强 */
+.zwbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.zwbar input[type="number"] { width: 88px; }
+.zwc { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.zwc:hover { border-color: var(--line-strong); }
+.zwc.sel { border-color: var(--gold); background: rgba(226, 187, 104, 0.14); box-shadow: 0 0 0 1px var(--gold) inset; }
+.zwc.sf { border-color: var(--ice); background: rgba(140, 196, 230, 0.1); }
+.zwc .st { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; }
+.zwc .st.sha { color: var(--bad-text); font-size: 12px; }
+.zwc .st .br { font-size: 10.5px; color: var(--muted); }
+.zwc .st .br.hi { color: var(--good-text); }
+.zwc .st .br.lo { color: var(--bad-text); }
+.zwc .st .lh { font-style: normal; font-size: 10.5px; color: var(--ice); }
+.zwc .tag-ln { color: var(--ice); font-size: 10.5px; }
+.zwc .tag-dx { color: var(--gold); font-size: 10.5px; }
+.zwdetail { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 14px 16px; display: grid; gap: 10px; }
+.zwsf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.zwsf-box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: rgba(7, 11, 23, 0.45); display: grid; gap: 4px; font-size: 13px; }
+.zwsf-box.self { border-color: var(--gold); }
+.zwsf-box .hd { display: flex; justify-content: space-between; color: var(--gold); font-size: 12.5px; }
 
 footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; max-width: 80ch; }
 

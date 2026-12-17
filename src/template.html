@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>奇门命盘</title>
 <style>
@@ -40,6 +45,8 @@
 @media (max-width: 560px) { .zwc { font-size: 12px; padding: 4px; } .zwc .hd, .zwc .ft { font-size: 10px; } .zwmid { font-size: 12px; padding: 6px; } .zwgrid { grid-template-rows: repeat(4, minmax(104px, auto)); gap: 3px; } }
 @media (max-width: 560px) { .hxrow { grid-template-columns: minmax(0, 1fr); } }
 </style>
+</head>
+<body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="top">
@@ -61,9 +68,12 @@
     <span>排盘引擎：Python 无关，纯 JavaScript 实现；节气以 VSOP87 计算，精度约 0.6 分钟。</span>
   </footer>
 </div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 /*__ENGINE__*/
 </script>
 <script>
 /*__APP__*/
 </script>
+</body>
+</html>

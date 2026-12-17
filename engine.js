@@ -511,15 +511,18 @@
       if (hs === '丁' && door === '杜' && deity === '九地') add('鬼遁：丁奇、杜门、九地同宫，利隐藏与暗中行事。', 2, 'good', '鬼遁');
       if (['乙', '丙', '丁'].includes(hs) && !notes.some((n) => n.s < 0)) add(`三奇临宫（天盘${hs}奇）。`, 1, 'good');
       const dEl = DOOR_EL[door], pEl = PALACE_EL[p];
-      if (KE[dEl] === pEl) add(`门迫：${door}门（${dEl}）克${PALACE_SHORT[p]}宫（${pEl}），门力受制。`, -2, 'bad', '门迫');
+      const isMenpo = KE[dEl] === pEl;
+      if (isMenpo) add(`门迫：${door}门（${dEl}）克${PALACE_SHORT[p]}宫（${pEl}），门力受制。`, -2, 'bad', '门迫');
       else if (SHENG[dEl] === pEl) add(`门生宫：${door}门（${dEl}）生${PALACE_SHORT[p]}宫（${pEl}），门力得助。`, 1, 'good');
-      if (JIXING[hs] === p) add(`六仪击刑：天盘${hs}落${PALACE_SHORT[p]}宫。`, -2, 'bad', '击刑');
+      const isJixing = JIXING[hs] === p;
+      if (isJixing) add(`六仪击刑：天盘${hs}落${PALACE_SHORT[p]}宫。`, -2, 'bad', '击刑');
       if (pl.kong.includes(p)) add('旬空：此宫落空亡，吉凶之力减弱、事难落实。', -2, 'bad', '空亡');
       palaces[p] = {
         p, name: PALACE_NAME[p], dir: PALACE_DIR[p], star, door, deity, heavenStem: hs, heavenStem2: hv.stem2 || null, earthStem: es,
         rider: hv.rider || null, notes, raw,
         starLabel: STAR_LABEL[star], doorLabel: DOOR_LABEL[door], deityLabel: DEITY_LABEL[deity],
-        isZhifu: pl.zhifu.land === p, isZhishi: pl.zhishi.land === p, isKong: pl.kong.includes(p), isHorse: pl.horse === p
+        isZhifu: pl.zhifu.land === p, isZhishi: pl.zhishi.land === p, isKong: pl.kong.includes(p), isHorse: pl.horse === p,
+        isMenpo, isJixing
       };
       palaces[p].pct = toPct(raw, CAL.palace);
     }

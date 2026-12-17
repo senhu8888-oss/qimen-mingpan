@@ -92,7 +92,7 @@
     return build(mod(upNum, 8), mod(lowNum, 8), mod(upNum + lowNum, 6));
   }
 
-  // 时间起卦（公历简化）：年支序（子=1）+ 月 + 日 定上卦；再加时辰序（子=1）定下卦与动爻
+  // 时间起卦（通用）：年支序（子=1..亥=12）+ 月 + 日 定上卦；再加时辰序（子=1..亥=12）定下卦与动爻
   function fromTime(y, m, d, shichenIdx) {
     var yNum = (((y - 4) % 12) + 12) % 12 + 1;
     var up = mod(yNum + m + d, 8);
@@ -100,5 +100,16 @@
     return build(up, mod(sum, 8), mod(sum, 6));
   }
 
-  return { TRI: TRI, KW: KW, NAMES: NAMES, MEAN: MEAN, fromNumbers: fromNumbers, fromTime: fromTime, build: build, fromLines: fromLines, relation: relation, mod: mod };
+  // 传统农历时间起卦：传入农历年、农历月(1..12)、农历日(1..30)与时辰序(子=0..亥=11)
+  function fromLunarTime(lunarYear, lunarMonth, lunarDay, shichenIdx) {
+    var r = fromTime(lunarYear, lunarMonth, lunarDay, shichenIdx);
+    r.calendar = 'lunar';
+    r.yNum = (((lunarYear - 4) % 12) + 12) % 12 + 1;
+    r.lunarMonth = lunarMonth;
+    r.lunarDay = lunarDay;
+    r.shichenNum = shichenIdx + 1;
+    return r;
+  }
+
+  return { TRI: TRI, KW: KW, NAMES: NAMES, MEAN: MEAN, fromNumbers: fromNumbers, fromTime: fromTime, fromLunarTime: fromLunarTime, build: build, fromLines: fromLines, relation: relation, mod: mod };
 });

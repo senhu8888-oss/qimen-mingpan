@@ -85,6 +85,12 @@ eq(M.relation('木', '土').level, 'bad', '用克体为凶');
   const r = M.fromTime(2026, 11, 14, 4);
   eq(r.mv >= 1 && r.mv <= 6, true, '时间起卦动爻在 1..6');
   eq(r.yong === (r.mv <= 3 ? r.ben.lower : r.ben.upper), true, '动爻在下卦则下卦为用');
+  // 农历时间起卦：2026 丙午年(午=7)，农历十月初五辰时(5) → 上卦 (7+10+5)%8=6(坎)，下卦 (22+5)%8=3(离)，动爻 27%6=3
+  const rl = M.fromLunarTime(2026, 10, 5, 4);
+  eq(rl.calendar, 'lunar', '农历时间起卦标记为 lunar');
+  eq(rl.ben.upper.name, '坎', '农历起卦上卦为坎');
+  eq(rl.ben.lower.name, '离', '农历起卦下卦为离');
+  eq(rl.mv, 3, '农历起卦动爻为 3');
 }
 
 console.log('── 5. 十神 ──');

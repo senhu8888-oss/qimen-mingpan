@@ -12,5 +12,7 @@ const out = tpl
   .replace('/*__ENGINE__*/', () => eng)
   .replace('/*__APP__*/', () => app);
 fs.mkdirSync(d + 'dist', { recursive: true });
+fs.mkdirSync(d + 'docs', { recursive: true });
 fs.writeFileSync(d + 'dist/index.html', out);
-console.log('built', d + 'dist/index.html', (out.length / 1024).toFixed(1) + ' KB');
+fs.writeFileSync(d + 'docs/index.html', out);
+console.log('built', d + 'dist/index.html and docs/index.html', (out.length / 1024).toFixed(1) + ' KB');
